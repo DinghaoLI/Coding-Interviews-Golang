@@ -40,3 +40,16 @@ func Test_OK(t *testing.T) {
 		ast.Equal(string(a.res), string(p.str), "输入:%v", p)
 	}
 }
+
+func TestReplaceSpaceSpareCapacity(t *testing.T) {
+	buf := make([]byte, 16, 32)
+	copy(buf, "We Are Happy!!!!")
+	got := replaceSpace(buf, len(buf))
+	assert.Equal(t, "We%20Are%20Happy!!!!", string(got))
+	assert.True(t, &buf[0] == &got[0])
+}
+
+func TestReplaceSpaceGrow(t *testing.T) {
+	buf := []byte{' ', 'a', ' '}
+	assert.Equal(t, "%20a%20", string(replaceSpace(buf, len(buf))))
+}
